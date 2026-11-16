@@ -66,11 +66,21 @@ const ProjectCard = ({
       >
         {/* Project Image - Hidden on mobile */}
         <div className="relative mb-4 overflow-hidden rounded-lg hidden md:block">
-          <img 
-            src={image} 
-            alt={title} 
-            className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
-          />
+          {image ? (
+            <img
+              src={image}
+              alt={title}
+              className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <div className="w-full h-48 bg-[#181818] flex flex-col items-center justify-center gap-3 text-[#FFD600]">
+              <svg className="w-14 h-14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 3l8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4" />
+              </svg>
+              <span className="text-sm font-semibold">{title}</span>
+            </div>
+          )}
           {/* Hover hint - covers only the image so the action buttons stay clickable */}
           <div className="absolute inset-0 bg-[#131313]/0 group-hover:bg-[#131313]/70 flex items-center justify-center transition-all duration-300">
             <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white text-sm font-semibold bg-[#131313]/80 border border-[#FFD600]/60 px-4 py-2 rounded-lg">
@@ -194,11 +204,21 @@ const ProjectCard = ({
 
             {/* Screenshot */}
             <div className="rounded-xl overflow-hidden border border-[#333333] bg-[#181818] mb-6">
-              <img
-                src={image}
-                alt={title}
-                className="w-full h-56 md:h-80 object-cover object-top"
-              />
+              {image ? (
+                <img
+                  src={image}
+                  alt={title}
+                  className="w-full h-56 md:h-80 object-cover object-top"
+                />
+              ) : (
+                <div className="w-full h-56 md:h-80 flex flex-col items-center justify-center gap-4 text-[#FFD600]">
+                  <svg className="w-20 h-20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.25} d="M12 3l8 3v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.25} d="M9 12l2 2 4-4" />
+                  </svg>
+                  <span className="text-lg font-semibold">{title}</span>
+                </div>
+              )}
             </div>
 
             {/* Overview */}

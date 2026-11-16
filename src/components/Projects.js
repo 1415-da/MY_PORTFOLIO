@@ -3,6 +3,18 @@ import ProjectCard from "./ProjectCard";
 
 const projects = [
   {
+    title: "TrustShield AI",
+    date: "Nov 2026",
+    image: require("../assets/TrustShield_AI.png"),
+    description:
+      "An AI-powered security project focused on building trust and helping users assess potential digital threats. Explore the live application or view the source code on GitHub.",
+    technologies: ["TypeScript", "Python", "OpenAI", "Mixpanel", "PRD", "Next.js", "Docker", "PostgreSQL", "Alembic"],
+    github: "https://github.com/1415-da/TrustShield_AI",
+    demo: "https://trustshield-ai-five.vercel.app",
+    blog: "#",
+    category: "AI"
+  },
+  {
     title: "Sales Forecasting",
     date: "Oct 2026",
     image: require("../assets/Sales_Forecasting.png"),
