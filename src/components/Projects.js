@@ -1,7 +1,19 @@
-import React, { useState } from "react";
+import React from "react";
 import ProjectCard from "./ProjectCard";
 
 const projects = [
+  {
+    title: "SpendDesk",
+    date: "Dec 2026",
+    image: require("../assets/SpendDesk.png"),
+    description:
+      "SpendDesk is a personal finance dashboard that brings everyday spending into one clear view. Track transactions, keep an eye on your budget, and get a better feel for where your money goes through a clean, easy-to-use interface.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
+    github: "https://github.com/1415-da/SpendDesk",
+    demo: "https://spenddesk-beta.vercel.app",
+    blog: "#",
+    category: "Web Development"
+  },
   {
     title: "TrustShield AI",
     date: "Nov 2026",
@@ -211,16 +223,6 @@ const projects = [
 ];
 
 const Projects = ({ hideDescriptionOnMobile = false }) => {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-
-  // Get unique categories
-  const categories = ["All", ...new Set(projects.map(project => project.category))];
-
-  // Filter projects based on selected category
-  const filteredProjects = selectedCategory === "All" 
-    ? projects 
-    : projects.filter(project => project.category === selectedCategory);
-
   // Project Statistics (keep in sync with the `projects` array)
   const totalProjects = projects.length;
   const liveDemosCount = projects.filter((project) => project.demo && project.demo !== "#").length;
@@ -233,54 +235,16 @@ const Projects = ({ hideDescriptionOnMobile = false }) => {
 
   return (
     <div className="space-y-8">
-      {/* Category Filter Bar */}
-      <div className="bg-[#222222] rounded-xl p-4 md:p-6 shadow-lg border border-[#333333]">
-        <div className="flex items-center mb-4">
-          <div className="w-1 h-6 bg-[#FFD600] rounded mr-3"></div>
-          <h3 className="text-lg font-semibold text-white">Filter by Category</h3>
-        </div>
-        
-        {/* Mobile Dropdown */}
-        <div className="md:hidden">
-          <select
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-            className="w-full bg-[#181818] text-white border border-[#333333] rounded-lg px-4 py-3 focus:outline-none focus:border-[#FFD600] transition-colors duration-200"
-          >
-            {categories.map((category) => (
-              <option key={category} value={category} className="bg-[#181818] text-white">
-                {category}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Desktop Button Layout */}
-        <div className="hidden md:flex flex-wrap gap-3">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                selectedCategory === category
-                  ? "bg-[#FFD600] text-[#131313] shadow-lg"
-                  : "bg-[#333333] text-[#B0B0B0] hover:bg-[#444444] hover:text-white"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-        
-        {/* Results count */}
-        <div className="mt-4 text-[#B0B0B0] text-sm">
-          Showing {filteredProjects.length} of {projects.length} projects
-        </div>
+      <div className="bg-[#222222] rounded-xl p-5 md:p-7 shadow-lg border border-[#333333]">
+        <p className="text-[#FFD600] text-sm font-semibold tracking-wide uppercase mb-2">A little bit of what I make</p>
+        <p className="text-[#E5E5E5] text-base md:text-lg leading-relaxed">
+          From messy data to money dashboards, I like building things that make everyday problems feel simpler. Have a look around—there’s a bit of everything in here, and each project taught me something new.
+        </p>
       </div>
 
       {/* Projects Grid - Single column on mobile, multi-column on larger screens */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredProjects.map((project) => (
+        {projects.map((project) => (
           <ProjectCard 
             key={project.title} 
             {...project} 
