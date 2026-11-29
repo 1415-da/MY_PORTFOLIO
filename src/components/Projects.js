@@ -7,8 +7,8 @@ const projects = [
     date: "Dec 2026",
     image: require("../assets/SpendDesk.png"),
     description:
-      "SpendDesk is a personal finance dashboard that brings everyday spending into one clear view. Track transactions, keep an eye on your budget, and get a better feel for where your money goes through a clean, easy-to-use interface.",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
+      "SpendDesk is a personal finance dashboard for keeping track of spending and budgets in one place. It also integrates with Claude through the Model Context Protocol (MCP), so you can explore your finances and get useful context through a more natural, conversational experience.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Claude", "MCP"],
     github: "https://github.com/1415-da/SpendDesk",
     demo: "https://spenddesk-beta.vercel.app",
     blog: "#",
@@ -235,10 +235,13 @@ const Projects = ({ hideDescriptionOnMobile = false }) => {
 
   return (
     <div className="space-y-8">
-      <div className="bg-[#222222] rounded-xl p-5 md:p-7 shadow-lg border border-[#333333]">
-        <p className="text-[#FFD600] text-sm font-semibold tracking-wide uppercase mb-2">A little bit of what I make</p>
-        <p className="text-[#E5E5E5] text-base md:text-lg leading-relaxed">
-          From messy data to money dashboards, I like building things that make everyday problems feel simpler. Have a look around—there’s a bit of everything in here, and each project taught me something new.
+      <div className="bg-[#222222] rounded-xl p-4 md:p-8 shadow-lg border border-[#333333] hover:border-[#FFD600] transition-colors duration-300">
+        <div className="flex items-center mb-6">
+          <div className="w-1 h-8 bg-[#FFD600] rounded mr-4"></div>
+          <h2 className="text-xl md:text-2xl font-bold text-white">A Few Things I’ve Been Building</h2>
+        </div>
+        <p className="text-[#B0B0B0] leading-relaxed text-sm">
+          Every project starts with a question worth exploring. From data-driven ideas to products built for everyday needs, each one has a story behind it—and taught me something new along the way. Open a project to explore the problem, the thinking, the skills I picked up, and the details that brought it to life.
         </p>
       </div>
 
